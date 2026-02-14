@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Athleosphere · Pro Intelligence</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <div id="authScreen" class="auth-wrapper">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+
+    <div class="auth-card" id="authCard">
+
+      <div class="auth-face auth-login">
+        <div class="auth-header">
+            <i class="ri-login-circle-line icon-lg"></i>
+            <h2>Welcome Back</h2>
+            <p>Access your athlete intelligence portal.</p>
+        </div>
+
+        <form id="loginForm">
+          <div class="input-group">
+            <i class="ri-mail-line"></i>
+            <input type="email" id="loginEmail" placeholder="Email Address" required>
+          </div>
+          <div class="input-group">
+            <i class="ri-lock-line"></i>
+            <input type="password" id="loginPassword" placeholder="Password" required>
+          </div>
+          <button type="submit" class="glow-btn">Login <i class="ri-arrow-right-line"></i></button>
+        </form>
+
+        <span class="switch-text">
+          New Athlete? <a id="showSignup">Initialize Account</a>
+        </span>
+      </div>
+
+      <div class="auth-face auth-signup">
+        <div class="auth-header">
+            <i class="ri-user-add-line icon-lg"></i>
+            <h2>Join the Elite</h2>
+            <p>Begin your journey to peak performance.</p>
+        </div>
+
+        <form id="signupForm">
+          <div class="input-group">
+            <i class="ri-user-line"></i>
+            <input type="text" id="signupName" placeholder="Full Name" required>
+          </div>
+          <div class="grid-2">
+             <div class="input-group">
+                <input type="number" id="signupAge" placeholder="Age" required>
+             </div>
+             <div class="input-group">
+                <input type="date" id="signupDob" required>
+             </div>
+          </div>
+          <div class="input-group">
+            <i class="ri-mail-line"></i>
+            <input type="email" id="signupEmail" placeholder="Email" required>
+          </div>
+          <div class="input-group">
+            <i class="ri-lock-line"></i>
+            <input type="password" id="signupPassword" placeholder="Set Password" required>
+          </div>
+          <button type="submit" class="glow-btn">Create Profile</button>
+        </form>
+
+        <span class="switch-text">
+          Existing User? <a id="showLogin">Login Here</a>
+        </span>
+      </div>
+
+    </div>
+  </div>
+
+  <div id="app" class="app-hidden">
+
+    <aside class="sidebar glass-panel">
+      <div class="sidebar-top">
+        <div class="brand">
+          <div class="logo-icon"><i class="ri-pulse-line"></i></div>
+          <div class="brand-text">
+              <h1>Athleosphere</h1>
+              <span>Pro Intelligence</span>
+          </div>
+        </div>
+
+        <nav class="nav">
+          <button class="nav-item active" data-view="dashboard">
+            <i class="ri-dashboard-line"></i> Dashboard
+          </button>
+          <button class="nav-item" data-view="performance">
+            <i class="ri-run-line"></i> Performance
+          </button>
+          <button class="nav-item" data-view="nutrition">
+            <i class="ri-restaurant-line"></i> Nutrition
+          </button>
+          <button class="nav-item" data-view="opportunities">
+            <i class="ri-trophy-line"></i> Opportunities
+          </button>
+          <button class="nav-item" data-view="profile">
+            <i class="ri-user-settings-line"></i> Profile
+          </button>
+          
+          <div class="nav-item coach-toggle-btn" id="coachToggleBtn" data-view="coach" style="margin-top: 15px; cursor: pointer;">
+              <i class="fas fa-users"></i> Switch to Coach View
+          </div>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <button id="logoutBtn" class="logout-btn">
+            <i class="ri-logout-box-line"></i> Log Out
+        </button>
+      </div>
+    </aside>
+
+    <main class="main">
+
+      <header class="topbar">
+        <div class="topbar-left">
+          <h2 id="pageTitle">Overview</h2>
+          <p id="dateDisplay">Loading date...</p>
+        </div>
+
+        <div class="topbar-right">
+          <button id="backendStatus" class="status-badge">
+            <span class="dot"></span> System Online
+          </button>
+          <div class="avatar">A</div>
+        </div>
+      </header>
+
+      <section class="content-wrapper">
+
+        <section class="view active" id="view-dashboard">
+          
+          <div class="hero-banner glass-panel">
+            <div class="hero-text">
+                <h3>Ready to dominate?</h3>
+                <p>Your metrics suggest a <strong>12% increase</strong> in recovery is needed for optimal performance this week.</p>
+            </div>
+            <i class="ri-bar-chart-grouped-line hero-icon"></i>
+          </div>
+
+          <div class="glass-panel chart-panel">
+              <div class="panel-header">
+                  <h3><i class="ri-line-chart-line"></i> Performance Trend</h3>
+              </div>
+              <div class="chart-container line-container">
+                  <canvas id="performanceChart"></canvas>
+              </div>
+          </div>
+
+          <div class="glass-panel chart-panel radar-panel">
+              <div class="panel-header">
+                  <h3><i class="ri-radar-line"></i> Performance Breakdown</h3>
+              </div>
+              <div class="chart-container radar-container">
+                  <canvas id="radarChart"></canvas>
+              </div>
+          </div>
+          <div class="grid four">
+
+            <div class="metric-card glass-panel">
+              <div class="card-top">
+                <div class="icon-box blue"><i class="ri-flashlight-fill"></i></div>
+                <span class="card-label">Training Load</span>
+              </div>
+              <div class="card-value" id="dash-training">0%</div>
+              <div class="progress-bg">
+                <div class="progress-fill blue" id="bar-training" style="width: 0%"></div>
+              </div>
+            </div>
+
+            <div class="metric-card glass-panel">
+              <div class="card-top">
+                <div class="icon-box green"><i class="ri-heart-pulse-fill"></i></div>
+                <span class="card-label">Recovery</span>
+              </div>
+              <div class="card-value" id="dash-recovery">0%</div>
+              <div class="progress-bg">
+                <div class="progress-fill green" id="bar-recovery" style="width: 0%"></div>
+              </div>
+            </div>
+
+            <div class="metric-card glass-panel">
+              <div class="card-top">
+                <div class="icon-box orange"><i class="ri-fire-fill"></i></div>
+                <span class="card-label">Nutrition</span>
+              </div>
+              <div class="card-value" id="dash-nutrition">—</div>
+              <small class="card-sub">Protein Goal</small>
+            </div>
+
+            <div class="metric-card glass-panel">
+              <div class="card-top">
+                <div class="icon-box purple"><i class="ri-medal-fill"></i></div>
+                <span class="card-label">Opportunities</span>
+              </div>
+              <div class="card-value" id="dash-opps">0</div>
+              <small class="card-sub">Active Matches</small>
+            </div>
+
+          </div>
+
+          <div class="glass-panel insight-panel">
+            <div class="panel-header">
+                <h3><i class="ri-ai-generate"></i> AI Analysis</h3>
+            </div>
+            <p id="systemInsight">
+              System awaiting data. Please input your daily metrics to generate intelligence reports.
+            </p>
+          </div>
+
+          <div class="card glass-panel" style="margin-top: 20px;">
+              <h3><i class="fas fa-heartbeat"></i> Injury Risk Score</h3>
+              <h1 id="injuryRiskScore" style="font-size: 3rem; margin: 10px 0;">--%</h1>
+              <p id="injuryRiskText" style="color: #9ca3af;">Awaiting data to calculate risk...</p>
+          </div>
+
+          <div class="card glass-panel" style="margin-top: 20px;">
+              <h3><i class="fas fa-brain"></i> AI Tactical Recommendations</h3>
+              <ul id="smartRecsList" style="list-style-type: none; padding: 0; margin-top: 10px;">
+                  <li style="padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.1);">Log performance data to generate AI insights.</li>
+              </ul>
+          </div>
+
+        </section>
+
+        <section class="view" id="view-performance">
+          <div class="glass-panel form-panel">
+            <div class="panel-header">
+                <h3>Daily Performance Log</h3>
+                <p>Track your physical exertion and recovery stats.</p>
+            </div>
+            <form id="performanceForm" class="styled-form">
+              <div class="form-group">
+                <label>Training Load Intensity (0-100%)</label>
+                <div class="range-wrap">
+                    <input type="range" id="pTraining" min="0" max="100" value="50" oninput="this.nextElementSibling.value = this.value + '%'">
+                    <output>50%</output>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label>Recovery / Sleep Quality (0-100%)</label>
+                <div class="range-wrap">
+                    <input type="range" id="pRecovery" min="0" max="100" value="50" oninput="this.nextElementSibling.value = this.value + '%'">
+                    <output>50%</output>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label>Flexibility Rating</label>
+                <select id="pFlex">
+                  <option>Needs Work</option>
+                  <option>Moderate</option>
+                  <option>High Performance</option>
+                </select>
+              </div>
+
+              <button type="submit" class="glow-btn">Sync Data <i class="ri-refresh-line"></i></button>
+            </form>
+          </div>
+        </section>
+
+        <section class="view" id="view-nutrition">
+          <div class="glass-panel form-panel">
+            <div class="panel-header">
+                <h3>Macro Tracking</h3>
+                <p>Fuel your body for optimal output.</p>
+            </div>
+            <form id="nutritionForm" class="styled-form grid-form">
+              <div class="form-group">
+                <label>Total Calories</label>
+                <input type="number" id="nCalories" placeholder="e.g. 2500" required>
+              </div>
+
+              <div class="form-group">
+                <label>Protein (g)</label>
+                <input type="number" id="nProtein" placeholder="e.g. 180" required>
+              </div>
+
+              <div class="form-group">
+                <label>Carbohydrates (g)</label>
+                <input type="number" id="nCarbs" placeholder="e.g. 300" required>
+              </div>
+
+              <div class="form-group">
+                <label>Fats (g)</label>
+                <input type="number" id="nFats" placeholder="e.g. 70" required>
+              </div>
+
+              <button type="submit" class="glow-btn full-width">Update Macros <i class="ri-restaurant-2-fill"></i></button>
+            </form>
+          </div>
+        </section>
+
+        <section class="view" id="view-opportunities">
+          <div class="glass-panel">
+            <div class="panel-header">
+                <h3><i class="ri-vip-crown-line"></i> Elite Opportunities</h3>
+                <p>Matches based on your performance metrics.</p>
+            </div>
+            <ul id="opportunityList" class="opp-list">
+                <li class="empty-state">No opportunities matched yet. improve metrics to unlock.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="view" id="view-profile">
+          <div class="scout-card-container">
+            <div class="scout-card glass-panel">
+                <div class="scout-header">
+                    <div class="scout-avatar">A</div>
+                    <div class="scout-info">
+                        <h2 id="cardName">Athlete Name</h2>
+                        <span>Pro Prospect</span>
+                    </div>
+                    <div class="scout-rating">94</div>
+                </div>
+                <div class="scout-stats">
+                    <div class="stat-box">
+                        <span class="stat-label">STR</span>
+                        <span class="stat-val" id="cardStr">88</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-label">REC</span>
+                        <span class="stat-val" id="cardRec">92</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-label">SPD</span>
+                        <span class="stat-val" id="cardSpd">85</span>
+                    </div>
+                </div>
+            </div>
+          </div>
+          
+          <div class="card glass-panel" style="border: 1px solid var(--accent-green); margin-top: 20px;">
+              <h3><i class="fas fa-graduation-cap"></i> Scholarship Eligibility Probability</h3>
+              <h1 id="scholarshipScore" style="color: var(--accent-green); font-size: 2.5rem; margin: 10px 0;">--%</h1>
+              <p style="font-size: 0.8rem; color: #9ca3af;">Based on aggregate performance, recovery consistency, and simulated draft benchmarks.</p>
+          </div>
+        </section>
+
+        <section id="view-coach" class="view glass-panel" style="padding: 30px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <h2>Team Roster Intelligence</h2>
+                <button id="backToAthleteBtn" style="padding: 10px 20px; background: var(--accent-blue); color: white; border: none; border-radius: 5px; cursor: pointer; font-weight: bold;">Back to Athlete Mode</button>
+            </div>
+            
+            <div class="card" style="overflow-x: auto;">
+                <table style="width: 100%; text-align: left; border-collapse: collapse;">
+                    <thead>
+                        <tr style="border-bottom: 2px solid rgba(255,255,255,0.1);">
+                            <th style="padding: 10px;">Athlete</th>
+                            <th style="padding: 10px;">Load Index</th>
+                            <th style="padding: 10px;">Recovery</th>
+                            <th style="padding: 10px;">Injury Risk</th>
+                            <th style="padding: 10px;">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
+                            <td style="padding: 10px;"><strong>Marcus J.</strong></td>
+                            <td style="padding: 10px;">92%</td>
+                            <td style="padding: 10px;">45%</td>
+                            <td style="padding: 10px; color: var(--danger);">88% (High)</td>
+                            <td style="padding: 10px;"><span style="background: rgba(239, 68, 68, 0.2); color: var(--danger); padding: 4px 8px; border-radius: 4px; font-size: 0.8rem;">Bench / Rest</span></td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
+                            <td style="padding: 10px;"><strong>David S.</strong></td>
+                            <td style="padding: 10px;">75%</td>
+                            <td style="padding: 10px;">80%</td>
+                            <td style="padding: 10px; color: var(--accent-green);">15% (Low)</td>
+                            <td style="padding: 10px;"><span style="background: rgba(16, 185, 129, 0.2); color: var(--accent-green); padding: 4px 8px; border-radius: 4px; font-size: 0.8rem;">Cleared for PR</span></td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
+                            <td style="padding: 10px;"><strong id="coachViewCurrentUser">You</strong></td>
+                            <td style="padding: 10px;" id="coachLoad">--%</td>
+                            <td style="padding: 10px;" id="coachRec">--%</td>
+                            <td style="padding: 10px;" id="coachRisk">--%</td>
+                            <td style="padding: 10px;" id="coachAction">Pending</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+      </section>
+
+    </main>
+
+  </div>
+
+  <div class="ai-widget">
+      <button class="ai-btn" id="aiToggle"><i class="ri-robot-2-line"></i></button>
+      <div class="ai-chat hidden" id="aiChat">
+          <div class="chat-header">
+              <span>Athleosphere Coach</span>
+              <i class="ri-close-line" id="aiClose"></i>
+          </div>
+          <div class="chat-body" id="chatBody">
+              <div class="msg ai">Hello! I'm your AI performance coach. Log your data to get started.</div>
+          </div>
+          <div class="chat-input">
+              <input type="text" id="chatInput" placeholder="Ask about recovery...">
+              <button id="chatSend"><i class="ri-send-plane-fill"></i></button>
+          </div>
+      </div>
+  </div> 
+
+  <script src="js/app.js"></script>
+</body>
+</html>
